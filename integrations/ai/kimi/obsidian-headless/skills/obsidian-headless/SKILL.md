@@ -1,6 +1,6 @@
 ---
 name: obsidian-headless
-description: Использовать для чтения, поиска, создания и безопасного изменения заметок Obsidian, frontmatter, тегов, ссылок, daily notes, шаблонов, Bases и Dataview через obsx, а также для синхронизации задач Obsidian ↔ SingularityApp (obsidian-sapp) без GUI; работает без Electron, а при запущенном Obsidian использует официальный CLI через единый роутер obsx.
+description: Использовать для чтения, поиска, создания и безопасного изменения заметок Obsidian, frontmatter, тегов, ссылок, daily notes, шаблонов, Bases и Dataview через obsx; работает без Electron, а при запущенном Obsidian использует официальный CLI через единый роутер obsx.
 ---
 
 # Obsidian Headless
@@ -13,7 +13,7 @@ description: Использовать для чтения, поиска, соз�
 
 ## Подготовка
 
-1. Проверь `obsx --version`. Если бинарь не найден, сообщи пользователю, что нужно установить или собрать этот проект; не подменяй его прямым чтением/записью файлов.
+1. Проверь `obsx --version`. Если бинарь не найден, с разрешения пользователя установи последний релиз по [AI-инструкции](https://github.com/Sagenza/obsx/blob/main/docs/AI_INSTALLATION.md): используй только официальные release assets и обязательно проверь SHA-256. Тихую установку выполняй только по явному запросу. Не подменяй `obsx` прямым чтением/записью файлов и не меняй `OBSX_VAULT` без разрешения.
 2. Всегда передавай `--json`. Для обычных команд ограничивай ожидание 20 секундами. `watch` запускай только по явному запросу как длительный процесс с отдельным управлением жизненным циклом.
 3. Получи Vault через `obsx --json vaults list`. Если `--vault` не задан, `obsx` пробует `OBSX_VAULT`, текущий Vault и единственный известный Vault. При неоднозначности покажи пользователю варианты.
 4. Используй только точные пути от корня Vault с расширением `.md`. Не подбирай путь перебором и не обходи Vault рекурсивно вне команд `obsx`.
@@ -43,7 +43,6 @@ description: Использовать для чтения, поиска, соз�
 - Rename: `rename old.md --to new.md --dry-run`, затем `rename old.md --to new.md --yes`.
 - Bases: `bases query file.base [--view name] [--limit 100]`.
 - Dataview: `dataview query "TABLE status, priority FROM \"Projects\" WHERE status = active SORT priority DESC LIMIT 20"`.
-- SingularityApp: `sapp sync [--dry-run]`, `sapp push [--dry-run]`, `sapp pull [--dry-run]` — синхронизация строк `#sapp` с SingularityApp по протоколу плагина obsidian-sapp (тот же журнал в `.obsidian/plugins/obsidian-sapp/data.json`). При закрытом Obsidian работает нативно — это единственный способ синхронизировать без GUI. При запущенном Obsidian поддерживается только `sapp sync [--dry-run]` (делегируется команде плагина); `push`/`pull` в этом режиме недоступны.
 - Watch: `watch [--debounce-ms 250]`, только по явному запросу.
 
 Многострочный текст можно передать как `--content -` через stdin. Не превращай пользовательский текст в дополнительные аргументы: передавай аргументы отдельно и используй массив аргументов процесса, а не конкатенацию shell-команды.
@@ -72,4 +71,4 @@ description: Использовать для чтения, поиска, соз�
 
 ## Границы
 
-Headless не исполняет JavaScript community-плагинов; исключение — `sapp sync/push/pull`, где протокол obsidian-sapp реализован нативно и зеркалит его семантику. Dataview поддерживает только TABLE/LIST, FROM, простые WHERE с AND, SORT и LIMIT. Bases read-only поддерживает простые and/or/not-фильтры, первый order и limit. Templater/JS, формулы и произвольные выражения не выполняются. Не выдавай subset за полный Dataview или Bases.
+Headless не исполняет JavaScript community-плагинов. Dataview поддерживает только TABLE/LIST, FROM, простые WHERE с AND, SORT и LIMIT. Bases read-only поддерживает простые and/or/not-фильтры, первый order и limit. Templater/JS, формулы и произвольные выражения не выполняются. Не выдавай subset за полный Dataview или Bases.

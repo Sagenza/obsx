@@ -1,12 +1,12 @@
 <div align="center">
 
-```text
+<pre align="center">
          __
   ____  / /_  _____  _  __
  / __ \/ __ \/ ___/ | |/_/
 / /_/ / /_/ (__  ) _>  <
 \____/_.___/____/ /_/|_|
-```
+</pre>
 
 ### Your vault. Your rules. Any runtime.
 
@@ -14,7 +14,8 @@
 
 [Quick start](#quick-start) · [Features](#features) · [Safety](#safety-by-design) · [Documentation](README.ru.md) · [Contributing](CONTRIBUTING.md)
 
-[![CI](https://github.com/k0te1ch/obsx/actions/workflows/ci.yml/badge.svg)](https://github.com/k0te1ch/obsx/actions/workflows/ci.yml)
+[![CI](https://github.com/Sagenza/obsx/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagenza/obsx/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/Sagenza/obsx?display_name=tag&sort=semver&label=version&color=success)](https://github.com/Sagenza/obsx/releases/latest)
 [![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange?logo=rust)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Made for Obsidian](https://img.shields.io/badge/made%20for-Obsidian-7c3aed?logo=obsidian)](https://obsidian.md/)
@@ -41,17 +42,16 @@
 
 ## Quick start
 
-### Build from source
+### Install on Windows — recommended
 
-Requires [Rust 1.85+](https://www.rust-lang.org/tools/install).
+Download the latest [**Windows x64 installer**](https://github.com/Sagenza/obsx/releases/latest/download/obsx-windows-x86_64-setup.exe) and run it. The Inno Setup installer:
 
-```bash
-git clone https://github.com/k0te1ch/obsx.git
-cd obsx
-cargo install --path . --locked
-```
+- requires no administrator rights;
+- installs to `%LOCALAPPDATA%\Programs\obsx`;
+- adds `obsx` to the current user's `PATH` without duplicating entries;
+- supports upgrades and clean uninstall through Windows Settings.
 
-Verify the installation and discover available vaults:
+Verify the download against [`SHA256SUMS.txt`](https://github.com/Sagenza/obsx/releases/latest/download/SHA256SUMS.txt), then open a new terminal:
 
 ```bash
 obsx --version
@@ -65,17 +65,32 @@ obsx --json --vault "/path/to/Vault" vaults info
 obsx --json --vault "/path/to/Vault" note read "Inbox/Welcome.md"
 ```
 
-### Windows installer
+**AI agents and automated installers:** follow [docs/AI_INSTALLATION.md](docs/AI_INSTALLATION.md) or the machine-oriented [`llms.txt`](llms.txt). These include checksum verification, interactive and explicitly requested silent installation, vault discovery, and safety rules.
 
-Build the release binary and run the included installer from Command Prompt:
+### Portable ZIP and script installer
+
+The release also contains `obsx-windows-x86_64.zip` with the standalone binary and legacy installer. After extracting it, run from Command Prompt:
 
 ```bat
-cargo build --release --locked
 install.cmd
 install.cmd -Vault "D:\Notes\My Vault"
+install.cmd -Uninstall
 ```
 
-The installer places `obsx.exe` in `%LOCALAPPDATA%\Programs\obsx`, updates the user `PATH` without administrator rights, and supports idempotent reinstall and uninstall. Open a new terminal after installation.
+The script installer also updates the user `PATH` without `setx` or administrator rights.
+
+### Build from source
+
+Requires [Rust 1.85+](https://www.rust-lang.org/tools/install).
+
+```bash
+git clone https://github.com/Sagenza/obsx.git
+cd obsx
+cargo install --path . --locked
+obsx --version
+```
+
+Releases use **release-please**: merges into `main` or `master` maintain a release PR, and merging that PR triggers the release and Windows packaging; see [docs/RELEASING.md](docs/RELEASING.md).
 
 ## A safe write in three steps
 
@@ -105,7 +120,6 @@ Use `--content -` to read multiline content from standard input.
 | Bulk refactor | `rename`, `tags rename` | Link-aware plans, mandatory backups, `--dry-run` |
 | Queries | `bases query`, `dataview query` | Explicitly supported read-only subsets |
 | Events | `watch` | Debounced JSONL create/modify/remove/access events |
-| Tasks | `sapp sync/push/pull` | Optional `#sapp` checkbox sync with SingularityApp |
 | Integration | `--json`, exit codes | Stable automation contract for scripts and agents |
 
 ## One router, two safe paths
@@ -172,7 +186,6 @@ obsx template apply Template note.md --title Title --yes
 obsx rename old.md --to new.md --dry-run
 obsx bases query file.base --view Name --limit 100
 obsx dataview query "TABLE status FROM \"Projects\" WHERE status = active LIMIT 20"
-obsx sapp sync --dry-run
 obsx watch --debounce-ms 250
 ```
 
@@ -232,9 +245,13 @@ Headless mode does **not** execute community-plugin JavaScript.
 
 Unknown or unsupported constructs produce warnings or explicit errors — never pretend to be full Dataview, Bases, or Templater.
 
-## Kimi integration
+## AI integrations
 
-The repository includes an `obsidian-headless` adapter under [`plugins/personal/obsidian-headless`](plugins/personal/obsidian-headless). It is intentionally thin: `obsx` remains the single safety and routing layer for agents, scripts, and people.
+`obsx` provides one stable JSON interface for scripts and AI agents. Start with [`llms.txt`](llms.txt), the [AI installation guide](docs/AI_INSTALLATION.md), and the shared [AI integration contract](integrations/ai/README.md). Adapters stay thin and never bypass `obsx` safety checks or implement a second router.
+
+### Kimi
+
+The `obsidian-headless` adapter lives under [`integrations/ai/kimi/obsidian-headless`](integrations/ai/kimi/obsidian-headless). Its [integration notes](integrations/ai/kimi/README.md) cover installation, vault selection, and safe agent behavior.
 
 ## Development
 
@@ -256,7 +273,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for fixtures, safety invariants, and pull
 - [ ] Broader real-vault compatibility fixtures
 - [ ] Carefully expanded query support without unsafe evaluation
 
-Ideas and feedback are welcome through [GitHub Issues](https://github.com/k0te1ch/obsx/issues).
+Ideas and feedback are welcome through [GitHub Issues](https://github.com/Sagenza/obsx/issues).
+
+## Star history
+
+<div align="center">
+  <a href="https://star-history.com/#Sagenza/obsx&Date">
+    <img src="https://api.star-history.com/svg?repos=Sagenza/obsx&type=Date" alt="obsx star history chart" />
+  </a>
+</div>
+
+## Contributors
+
+<div align="center">
+  <a href="https://github.com/Sagenza/obsx/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Sagenza/obsx" alt="obsx contributors" />
+  </a>
+</div>
 
 ## Contributing
 

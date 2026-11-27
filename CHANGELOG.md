@@ -11,7 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Polished English and Russian documentation, contributor guides, issue templates, and security policy.
 - Cross-platform CI for formatting, Clippy, and tests.
-- Windows release packaging workflow.
+- Release-please automation for `main` and `master`, with automatic Windows packaging after release PR merges.
+- Per-user Inno Setup installer, portable ZIP, and SHA-256 release checksums.
+- Machine-readable `llms.txt` and a checksum-verifying installation guide for AI agents.
 
 ## [0.2.0] - 2026-11-27
 
@@ -22,9 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Daily notes, core templates, link-aware rename, Bases queries, and a read-only Dataview subset.
 - JSON envelopes, stable exit codes, SHA-256 preconditions, atomic writes, verification, backups, and safe deletion.
 - JSONL filesystem watching with debounce.
-- SingularityApp synchronization for explicitly opted-in `#sapp` tasks.
 - Kimi `obsidian-headless` plugin adapter.
 - Windows installer and repository-local test fixtures.
 
-[Unreleased]: https://github.com/k0te1ch/obsx/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/k0te1ch/obsx/releases/tag/v0.2.0
+[Unreleased]: https://github.com/Sagenza/obsx/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Sagenza/obsx/releases/tag/v0.2.0

@@ -1,6 +1,6 @@
 # obsx
 
-`obsx` — Rust CLI для работы с Obsidian Vault без обязательного Electron. Один бинарь объединяет headless-доступ к файлам и APP-режим через [официальный Obsidian CLI](https://help.obsidian.md/cli). Kimi-плагин `obsidian-headless` находится в `plugins/personal/obsidian-headless` и не дублирует роутер.
+`obsx` — Rust CLI для работы с Obsidian Vault без обязательного Electron. Один бинарь объединяет headless-доступ к файлам и APP-режим через [официальный Obsidian CLI](https://help.obsidian.md/cli). Интеграции с нейросетями находятся в [`integrations/ai`](integrations/ai); Kimi-плагин `obsidian-headless` — в подразделе [`kimi`](integrations/ai/kimi) и не дублирует роутер.
 
 ## Безопасность
 
@@ -27,23 +27,31 @@
 
 ## Установка в Windows
 
+Скачайте последний [Inno Setup-инсталлятор](https://github.com/Sagenza/obsx/releases/latest/download/obsx-windows-x86_64-setup.exe) и проверьте его по [`SHA256SUMS.txt`](https://github.com/Sagenza/obsx/releases/latest/download/SHA256SUMS.txt). Установка не требует прав администратора: бинарь размещается в `%LOCALAPPDATA%\Programs\obsx`, а каталог один раз добавляется в пользовательский `PATH`. Обновление выполняется поверх существующей установки, удаление — через параметры Windows, с очисткой только собственной записи в `PATH`.
+
+После установки откройте новый терминал:
+
+```bat
+obsx --version
+obsx --json vaults list
+```
+
+Для нейросетей и автоматической установки подготовлены [`llms.txt`](llms.txt) и [подробная AI-инструкция](docs/AI_INSTALLATION.md) с проверкой SHA-256, интерактивным и явно запрошенным тихим режимом, выбором Vault и правилами безопасности.
+
+### Портативный ZIP и script-инсталлятор
+
 Распакуйте `obsx-windows-x86_64.zip` и запустите `install.cmd` из командной строки:
 
 ```bat
 install.cmd
 install.cmd -Vault "D:\Media\Документы\Obsidian"
-```
-
-По умолчанию бинарь устанавливается в `%LOCALAPPDATA%\Programs\obsx\obsx.exe`. Каталог добавляется в пользовательский `PATH` без прав администратора и без использования `setx` (существующий PATH не усекается). Параметр `-Vault` дополнительно записывает `OBSX_VAULT`. После установки откройте новый терминал, чтобы он унаследовал обновлённый PATH.
-
-Дополнительно:
-
-```bat
 install.cmd -InstallDir "C:\Tools\obsx"
 install.cmd -Uninstall
 ```
 
-`install.cmd -Uninstall` удаляет бинарь и свою запись из PATH. Повторная установка идемпотентна: дубли каталога в PATH не создаются. Для sandbox-теста используется `-PathScope Process`; он не меняет пользовательское окружение.
+Script-инсталлятор не использует `setx` и не усекает существующий `PATH`. Повторная установка идемпотентна. Для sandbox-теста используется `-PathScope Process`; он не меняет пользовательское окружение.
+
+После merge в `main` или `master` **release-please** создаёт или обновляет release PR. Merge этого PR создаёт тег и релиз, после чего CI прикрепляет все пакеты. Правила описаны в [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Сборка
 
@@ -81,9 +89,6 @@ obsx template apply Template note.md [--title Title] [--yes]
 obsx rename old.md --to new.md --dry-run
 obsx bases query file.base [--view Name] [--limit 100]
 obsx dataview query "TABLE status FROM \"Projects\" WHERE status = active LIMIT 20"
-obsx sapp sync [--dry-run]
-obsx sapp push [--dry-run]
-obsx sapp pull [--dry-run]
 obsx watch [--debounce-ms 250]
 ```
 
@@ -98,16 +103,6 @@ obsx --json --vault "/path/to/Vault" --expected-sha256 "<sha256-from-read>" \
 obsx --json --vault "/path/to/Vault" --backup \
   note edit "Projects/obsx.md" --find "old" --replace "new" --all
 ```
-
-## SingularityApp (obsidian-sapp)
-
-`obsx sapp` зеркалит протокол community-плагина `obsidian-sapp` и работает с тем же состоянием: `.obsidian/plugins/obsidian-sapp/data.json` (настройки и журнал синхронизации) и токеном `~/.singularity-token`.
-
-- При запущенном Obsidian `sapp sync` делегирует команду плагину (`obsidian-sapp:sync-vault` / `sync-vault-dry` для `--dry-run`) через официальный CLI. В этом режиме `pull`, `push` и `pull --dry-run` не поддерживаются — у плагина нет таких команд, используйте его интерфейс.
-- При закрытом Obsidian выполняется нативный headless-синхронизатор: разбор строк `#sapp`, FNV-1a по UTF-16, projectMap, метка 🆔 и журнал — по той же семантике, что у плагина. Журнал пишется атомарно с `--expected-sha256` и backup.
-- `sync` — двусторонняя синхронизация (pull изменений и push новых/изменённых строк). `push` — только отправка в SingularityApp. `pull` — только получение статусов. `--dry-run` показывает план без записи в API, файлы и журнал.
-
-Требуется `obsidian-sapp` установленным и настроенным в Vault (projectMap, даты). Headless-режим — единственный способ прогнать синхронизацию без GUI Obsidian.
 
 ## JSON и exit codes
 

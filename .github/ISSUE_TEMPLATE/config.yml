@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/k0te1ch/obsx/security/advisories/new
+    url: https://github.com/Sagenza/obsx/security/advisories/new
     about: Report exploitable or data-loss issues privately. Never include real vault contents.

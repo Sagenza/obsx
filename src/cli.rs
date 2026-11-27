@@ -100,11 +100,6 @@ pub enum Command {
         #[command(subcommand)]
         command: DataviewCommand,
     },
-    /// Sync #sapp checkbox tasks with SingularityApp.
-    Sapp {
-        #[command(subcommand)]
-        command: SappCommand,
-    },
     Watch {
         #[arg(long, default_value_t = 250)]
         debounce_ms: u64,
@@ -220,25 +215,6 @@ pub enum BasesCommand {
         view: Option<String>,
         #[arg(long, default_value_t = 100)]
         limit: usize,
-    },
-}
-
-#[derive(Debug, Subcommand)]
-pub enum SappCommand {
-    /// Full pass: push tasks, pull completion marks, report orphans.
-    Sync {
-        #[arg(long)]
-        dry_run: bool,
-    },
-    /// Push #sapp checkbox tasks from notes to SingularityApp.
-    Push {
-        #[arg(long)]
-        dry_run: bool,
-    },
-    /// Pull completion marks from SingularityApp into notes.
-    Pull {
-        #[arg(long)]
-        dry_run: bool,
     },
 }
 

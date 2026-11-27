@@ -10,8 +10,7 @@ mod vault;
 use clap::Parser;
 use cli::{
     AppCommand, BasesCommand, Cli, Command, DailyCommand, DataviewCommand, LinksCommand,
-    NoteCommand, PropsCommand, SappCommand, TagsCommand, TemplateCommand, VaultsCommand,
-    read_content,
+    NoteCommand, PropsCommand, TagsCommand, TemplateCommand, VaultsCommand, read_content,
 };
 use commands::{Context, Execution};
 use error::ObsxError;
@@ -199,17 +198,6 @@ fn execute(context: &Context<'_>, command: Command) -> error::Result<Execution> 
         Command::Dataview {
             command: DataviewCommand::Query { dql },
         } => commands::dataview::query(context, &dql),
-        Command::Sapp { command } => match command {
-            SappCommand::Sync { dry_run } => {
-                commands::sapp::run(context, commands::sapp::SappOp::Sync, dry_run)
-            }
-            SappCommand::Push { dry_run } => {
-                commands::sapp::run(context, commands::sapp::SappOp::Push, dry_run)
-            }
-            SappCommand::Pull { dry_run } => {
-                commands::sapp::run(context, commands::sapp::SappOp::Pull, dry_run)
-            }
-        },
         Command::Watch { debounce_ms } => commands::watch::run(context, debounce_ms),
     }
 }

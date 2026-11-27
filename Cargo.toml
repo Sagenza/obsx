@@ -6,7 +6,7 @@ rust-version = "1.85"
 authors = ["Savely"]
 description = "Safe dual-mode headless CLI for Obsidian vaults"
 license = "MIT"
-repository = "https://github.com/k0te1ch/obsx"
+repository = "https://github.com/Sagenza/obsx"
 readme = "README.md"
 keywords = ["obsidian", "markdown", "cli", "headless", "automation"]
 categories = ["command-line-utilities"]
@@ -31,7 +31,6 @@ serde_json = "1"
 serde_yaml = "0.9"
 sha2 = "0.10"
 tempfile = "3"
-ureq = { version = "3", features = ["json"] }
 walkdir = "2.5"
 wait-timeout = "0.2"
 

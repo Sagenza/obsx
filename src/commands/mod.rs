@@ -5,7 +5,6 @@ pub mod links;
 pub mod notes;
 pub mod props;
 pub mod rename;
-pub mod sapp;
 pub mod search;
 pub mod tags;
 pub mod templates;

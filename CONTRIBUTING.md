@@ -14,7 +14,7 @@ Thank you for helping make Obsidian automation safer and more useful.
 Requires Rust **1.85 or newer**.
 
 ```bash
-git clone https://github.com/k0te1ch/obsx.git
+git clone https://github.com/Sagenza/obsx.git
 cd obsx
 cargo test --locked
 ```

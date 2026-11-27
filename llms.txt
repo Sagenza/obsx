@@ -1,0 +1,50 @@
+# obsx
+
+> Safe, scriptable Obsidian vault automation for humans and AI agents, with official Obsidian CLI routing when the app is running and conflict-safe headless writes when it is closed.
+
+Canonical repository: https://github.com/Sagenza/obsx
+Current release: https://github.com/Sagenza/obsx/releases/latest
+AI installation guide: https://github.com/Sagenza/obsx/blob/main/docs/AI_INSTALLATION.md
+Human documentation: https://github.com/Sagenza/obsx/blob/main/README.md
+Russian documentation: https://github.com/Sagenza/obsx/blob/main/README.ru.md
+Security policy: https://github.com/Sagenza/obsx/blob/main/SECURITY.md
+AI integrations: https://github.com/Sagenza/obsx/tree/main/integrations/ai
+Kimi adapter: https://github.com/Sagenza/obsx/tree/main/integrations/ai/kimi
+
+## Windows x64 installation assets
+
+- Inno Setup installer: https://github.com/Sagenza/obsx/releases/latest/download/obsx-windows-x86_64-setup.exe
+- Portable ZIP: https://github.com/Sagenza/obsx/releases/latest/download/obsx-windows-x86_64.zip
+- SHA-256 checksums: https://github.com/Sagenza/obsx/releases/latest/download/SHA256SUMS.txt
+
+Ask the user before installing software or changing environment variables. Verify downloaded executables against SHA256SUMS.txt. The installer is per-user, installs under %LOCALAPPDATA%\Programs\obsx, and requires no administrator rights.
+
+## First commands
+
+```sh
+obsx --version
+obsx --json vaults list
+obsx --json app status
+obsx --json --vault "<user-selected-vault>" vaults info
+obsx --json --vault "<user-selected-vault>" note read "folder/note.md"
+```
+
+## Agent invariants
+
+- Always call `obsx` with `--json`; do not implement a second APP/HEADLESS router.
+- Do not bypass `obsx` with direct note writes.
+- Use exact vault-relative `.md` paths; never use absolute note selectors or `..`.
+- Read first and preserve `data.sha256`; use `--expected-sha256` for conditional mutations.
+- Use `--backup` where appropriate and `--dry-run` before bulk operations.
+- On `CONFLICT` / HTTP-equivalent 409 / exit 9, re-read and recompute; never retry blindly.
+- Ask for confirmation before destructive actions and before silent installation.
+- Headless mode does not execute community-plugin JavaScript. Unsupported Dataview, Bases, or Templater behavior must fail explicitly.
+- APP-mode writes require Obsidian 1.12.7+ with its official command-line interface enabled. Never launch Obsidian implicitly.
+
+## Release and build information
+
+Release-please maintains a release PR after merges to `main` or `master`. Merging that PR creates the tag and release; CI then attaches the Windows setup, portable ZIP, checksums, and a copy of the AI installation guide. Source builds require Rust 1.85+:
+
+```sh
+cargo install --path . --locked
+```
