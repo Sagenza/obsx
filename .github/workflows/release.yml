@@ -81,6 +81,7 @@ jobs:
           $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
           & $iscc /Qp "/DMyAppVersion=$env:OBSX_VERSION" "/DSourceDir=$env:GITHUB_WORKSPACE" installer/windows/obsx.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          Copy-Item dist/obsx-windows-x86_64-setup.exe obsx-windows-x86_64-setup.exe -Force
 
       - name: Package the portable ZIP and AI guide
         shell: pwsh
