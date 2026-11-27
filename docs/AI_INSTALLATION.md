@@ -78,10 +78,21 @@ The installer is per-user and requires no administrator rights. It installs to `
 
 Open a new terminal after installation so it inherits the updated `PATH`.
 
-## 4. Verify and discover vaults
+## 4. Update from GitHub Releases
+
+Only update when the user requested an upgrade. The built-in updater downloads the official Windows installer, checks its expected size and GitHub SHA-256 digest, and runs the per-user installer after the current command exits.
 
 ```powershell
-obsx --version
+obsx --json update --check
+obsx --json update
+```
+
+`--check` is read-only and never downloads or installs anything. `update` installs the latest stable release and requires no administrator rights for the standard per-user installation. Public repositories need no token; for private-repository testing, use `GH_TOKEN` or `OBSX_GITHUB_TOKEN`.
+
+## 5. Verify and discover vaults
+
+```powershell
+obsx version
 obsx --json vaults list
 obsx --json app status
 ```
@@ -100,7 +111,7 @@ To set a default vault, ask for permission before changing `OBSX_VAULT`:
 
 For APP-mode writes, Obsidian **1.12.7+** must be running and **Settings → General → Command line interface** must be enabled. `obsx` does not launch Obsidian implicitly.
 
-## 5. Safe agent usage
+## 6. Safe agent usage
 
 Always use JSON and exact vault-relative note paths:
 

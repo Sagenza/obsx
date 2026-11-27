@@ -1,10 +1,12 @@
 mod app;
+mod branding;
 mod cli;
 mod commands;
 mod error;
 mod fsops;
 mod markdown;
 mod query;
+mod update;
 mod vault;
 
 use clap::Parser;
@@ -15,6 +17,7 @@ use cli::{
 use commands::{Context, Execution};
 use error::ObsxError;
 use serde_json::json;
+use std::io::{self, IsTerminal};
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
@@ -39,6 +42,8 @@ fn main() -> ExitCode {
         }
     };
     let json_output = cli.json;
+    let version_output = matches!(&cli.command, Command::Version);
+    let update_output = matches!(&cli.command, Command::Update { .. });
     let context = Context {
         mode: cli.mode,
         vault_selector: cli.vault.as_ref(),
@@ -58,7 +63,13 @@ fn main() -> ExitCode {
                 });
                 println!("{envelope}");
             } else {
-                if let Ok(text) = serde_json::to_string_pretty(&execution.data) {
+                if version_output {
+                    let color =
+                        io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none();
+                    println!("{}", branding::render(color));
+                } else if update_output {
+                    println!("{}", update::render_human(&execution.data));
+                } else if let Ok(text) = serde_json::to_string_pretty(&execution.data) {
                     println!("{text}");
                 }
                 for warning in execution.warnings {
@@ -199,5 +210,14 @@ fn execute(context: &Context<'_>, command: Command) -> error::Result<Execution> 
             command: DataviewCommand::Query { dql },
         } => commands::dataview::query(context, &dql),
         Command::Watch { debounce_ms } => commands::watch::run(context, debounce_ms),
+        Command::Version => Ok(Execution::new(
+            "version",
+            json!({
+                "name": "obsx",
+                "version": branding::VERSION,
+                "repository": branding::REPOSITORY,
+            }),
+        )),
+        Command::Update { check } => update::run(check),
     }
 }

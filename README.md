@@ -1,12 +1,6 @@
 <div align="center">
 
-<pre align="center">
-         __
-  ____  / /_  _____  _  __
- / __ \/ __ \/ ___/ | |/_/
-/ /_/ / /_/ (__  ) _>  <
-\____/_.___/____/ /_/|_|
-</pre>
+<img src="assets/obsx-logo.png" alt="obsx logo" width="144" />
 
 ### Your vault. Your rules. Any runtime.
 
@@ -31,6 +25,10 @@
 > [!NOTE]
 > `obsx` is in early development. The safety model is deliberately strict, and unsupported operations fail explicitly. Keep an independent backup of important vaults.
 
+<div align="center">
+  <img src="assets/obsx-version.png" alt="Terminal running obsx version with the obsx ASCII logo" width="960" />
+</div>
+
 ## Why obsx?
 
 - **Works headlessly** — automate notes on a server, in CI, or from an agent without launching Electron.
@@ -54,7 +52,7 @@ Download the latest [**Windows x64 installer**](https://github.com/Sagenza/obsx/
 Verify the download against [`SHA256SUMS.txt`](https://github.com/Sagenza/obsx/releases/latest/download/SHA256SUMS.txt), then open a new terminal:
 
 ```bash
-obsx --version
+obsx version
 obsx --json vaults list
 ```
 
@@ -66,6 +64,18 @@ obsx --json --vault "/path/to/Vault" note read "Inbox/Welcome.md"
 ```
 
 **AI agents and automated installers:** follow [docs/AI_INSTALLATION.md](docs/AI_INSTALLATION.md) or the machine-oriented [`llms.txt`](llms.txt). These include checksum verification, interactive and explicitly requested silent installation, vault discovery, and safety rules.
+
+### Update from GitHub Releases
+
+On Windows x64, `obsx` updates itself from the latest stable GitHub release. The installer is downloaded from this repository, its size and SHA-256 digest are verified, and the update finishes after the current command exits. No administrator rights are required for the standard per-user installation.
+
+```bash
+obsx update --check   # check only; never downloads or installs
+obsx update           # download, verify, and update
+obsx --json update --check
+```
+
+For private-repository testing, set `GH_TOKEN` or `OBSX_GITHUB_TOKEN`. Public releases need no token.
 
 ### Portable ZIP and script installer
 
@@ -87,7 +97,7 @@ Requires [Rust 1.85+](https://www.rust-lang.org/tools/install).
 git clone https://github.com/Sagenza/obsx.git
 cd obsx
 cargo install --path . --locked
-obsx --version
+obsx version
 ```
 
 Releases use **release-please**: merges into `main` or `master` maintain a release PR, and merging that PR triggers the release and Windows packaging; see [docs/RELEASING.md](docs/RELEASING.md).
@@ -120,6 +130,8 @@ Use `--content -` to read multiline content from standard input.
 | Bulk refactor | `rename`, `tags rename` | Link-aware plans, mandatory backups, `--dry-run` |
 | Queries | `bases query`, `dataview query` | Explicitly supported read-only subsets |
 | Events | `watch` | Debounced JSONL create/modify/remove/access events |
+| Self-update | `update`, `update --check` | Stable GitHub Releases with SHA-256 verification |
+| Branding | `version` | ASCII logo, package version, and project link |
 | Integration | `--json`, exit codes | Stable automation contract for scripts and agents |
 
 ## One router, two safe paths
@@ -187,6 +199,10 @@ obsx rename old.md --to new.md --dry-run
 obsx bases query file.base --view Name --limit 100
 obsx dataview query "TABLE status FROM \"Projects\" WHERE status = active LIMIT 20"
 obsx watch --debounce-ms 250
+
+obsx version
+obsx update --check
+obsx update
 ```
 
 Run `obsx <command> --help` for complete, version-specific options.

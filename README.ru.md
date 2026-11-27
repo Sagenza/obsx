@@ -1,6 +1,14 @@
-# obsx
+<div align="center">
+  <img src="assets/obsx-logo.png" alt="Логотип obsx" width="144" />
+  <h1>obsx</h1>
+  <p><strong>Ваш Vault. Ваши правила. Любая среда.</strong></p>
+</div>
 
 `obsx` — Rust CLI для работы с Obsidian Vault без обязательного Electron. Один бинарь объединяет headless-доступ к файлам и APP-режим через [официальный Obsidian CLI](https://help.obsidian.md/cli). Интеграции с нейросетями находятся в [`integrations/ai`](integrations/ai); Kimi-плагин `obsidian-headless` — в подразделе [`kimi`](integrations/ai/kimi) и не дублирует роутер.
+
+<div align="center">
+  <img src="assets/obsx-version.png" alt="Команда obsx version с ASCII-логотипом" width="960" />
+</div>
 
 ## Безопасность
 
@@ -32,11 +40,23 @@
 После установки откройте новый терминал:
 
 ```bat
-obsx --version
+obsx version
 obsx --json vaults list
 ```
 
 Для нейросетей и автоматической установки подготовлены [`llms.txt`](llms.txt) и [подробная AI-инструкция](docs/AI_INSTALLATION.md) с проверкой SHA-256, интерактивным и явно запрошенным тихим режимом, выбором Vault и правилами безопасности.
+
+### Автообновление через GitHub
+
+На Windows x64 `obsx` обновляется из последнего стабильного GitHub Release. Перед установкой проверяются размер и SHA-256 установщика. Обновление завершается после выхода текущей команды; права администратора для стандартной пользовательской установки не нужны.
+
+```bat
+obsx update --check
+obsx update
+obsx --json update --check
+```
+
+`--check` только проверяет наличие новой версии и ничего не скачивает. Для приватного репозитория можно задать `GH_TOKEN` или `OBSX_GITHUB_TOKEN`; после публикации репозитория токен не нужен.
 
 ### Портативный ZIP и script-инсталлятор
 
@@ -90,6 +110,9 @@ obsx rename old.md --to new.md --dry-run
 obsx bases query file.base [--view Name] [--limit 100]
 obsx dataview query "TABLE status FROM \"Projects\" WHERE status = active LIMIT 20"
 obsx watch [--debounce-ms 250]
+obsx version
+obsx update --check
+obsx update
 ```
 
 `--content -` читает содержимое из stdin. В аргументах `\n` и `\t` преобразуются в перевод строки и табуляцию.

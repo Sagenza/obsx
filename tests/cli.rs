@@ -299,3 +299,30 @@ fn help_and_version_succeed() {
         assert!(!output.stdout.is_empty());
     }
 }
+
+#[test]
+fn branded_version_supports_text_and_json() {
+    let text = Command::new(binary()).arg("version").output().unwrap();
+    assert!(text.status.success());
+    let stdout = String::from_utf8_lossy(&text.stdout);
+    assert!(stdout.contains("██████╗"));
+    assert!(stdout.contains(&format!("obsx v{}", env!("CARGO_PKG_VERSION"))));
+
+    let output = Command::new(binary())
+        .args(["--json", "version"])
+        .output()
+        .unwrap();
+    let value = ok(&output);
+    assert_eq!(value["command"], "version");
+    assert_eq!(value["data"]["version"], env!("CARGO_PKG_VERSION"));
+}
+
+#[test]
+fn update_help_does_not_touch_the_network() {
+    let output = Command::new(binary())
+        .args(["update", "--help"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    assert!(String::from_utf8_lossy(&output.stdout).contains("--check"));
+}

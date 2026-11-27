@@ -22,12 +22,16 @@ Ask the user before installing software or changing environment variables. Verif
 ## First commands
 
 ```sh
-obsx --version
+obsx version
 obsx --json vaults list
 obsx --json app status
 obsx --json --vault "<user-selected-vault>" vaults info
 obsx --json --vault "<user-selected-vault>" note read "folder/note.md"
 ```
+
+## Updates
+
+Use `obsx --json update --check` for a read-only update check. Only when the user requests an upgrade, run `obsx --json update`. The Windows x64 updater downloads the official stable-release installer, verifies its size and SHA-256 digest, and finishes installation after the command exits. Public releases need no token; private-repository checks can use GH_TOKEN or OBSX_GITHUB_TOKEN.
 
 ## Agent invariants
 

@@ -104,6 +104,14 @@ pub enum Command {
         #[arg(long, default_value_t = 250)]
         debounce_ms: u64,
     },
+    /// Show the obsx logo, version, and project link.
+    Version,
+    /// Update obsx from the latest stable GitHub release.
+    Update {
+        /// Only check whether an update is available; do not download or install it.
+        #[arg(long)]
+        check: bool,
+    },
 }
 
 #[derive(Debug, Subcommand)]
