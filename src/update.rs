@@ -4,14 +4,19 @@ use crate::error::{ObsxError, Result};
 use semver::Version;
 use serde::Deserialize;
 use serde_json::{Value, json};
+#[cfg(all(windows, target_arch = "x86_64"))]
 use sha2::{Digest, Sha256};
+#[cfg(all(windows, target_arch = "x86_64"))]
 use std::fs::{self, File};
+#[cfg(all(windows, target_arch = "x86_64"))]
 use std::io::Read;
+#[cfg(all(windows, target_arch = "x86_64"))]
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const LATEST_RELEASE_URL: &str = "https://api.github.com/repos/Sagenza/obsx/releases/latest";
 const WINDOWS_ASSET: &str = "obsx-windows-x86_64-setup.exe";
+#[cfg(all(windows, target_arch = "x86_64"))]
 const MAX_ASSET_BYTES: u64 = 100 * 1024 * 1024;
 
 #[derive(Debug, Deserialize)]
@@ -33,6 +38,7 @@ fn update_unavailable(message: impl Into<String>) -> ObsxError {
     ObsxError::new("UPDATE_UNAVAILABLE", message, 503, 6)
 }
 
+#[cfg(all(windows, target_arch = "x86_64"))]
 fn update_io(action: &str, path: &Path, error: std::io::Error) -> ObsxError {
     ObsxError::new(
         "UPDATE_IO_ERROR",
@@ -124,6 +130,7 @@ fn expected_sha256(asset: &Asset) -> Result<&str> {
     Ok(digest)
 }
 
+#[cfg(all(windows, target_arch = "x86_64"))]
 fn download_asset(asset: &Asset) -> Result<PathBuf> {
     if asset.size == 0 || asset.size > MAX_ASSET_BYTES {
         return Err(update_unavailable(format!(
@@ -173,6 +180,7 @@ fn download_asset(asset: &Asset) -> Result<PathBuf> {
     result
 }
 
+#[cfg(all(windows, target_arch = "x86_64"))]
 fn verify_sha256(path: &Path, expected: &str) -> Result<()> {
     let mut file = File::open(path).map_err(|error| update_io("Cannot open", path, error))?;
     let mut hasher = Sha256::new();
@@ -269,19 +277,24 @@ pub fn run(check_only: bool) -> Result<Execution> {
         return Ok(Execution::new("update", data));
     }
 
+    let asset = windows_asset(&release)?;
+    data["asset"] = json!({
+        "name": &asset.name,
+        "size": asset.size,
+        "sha256": expected_sha256(&asset)?,
+    });
+
     #[cfg(not(all(windows, target_arch = "x86_64")))]
     {
-        return Err(ObsxError::unsupported(
+        Err(ObsxError::unsupported(
             "Automatic updates currently support Windows x86_64 releases only",
-        ));
+        ))
     }
 
     #[cfg(all(windows, target_arch = "x86_64"))]
     {
-        let asset = windows_asset(&release)?;
         let installer = download_asset(&asset)?;
         schedule_installer(&installer)?;
-        data["asset"] = json!({"name": asset.name, "size": asset.size});
         data["sha256Verified"] = Value::Bool(true);
         data["status"] = Value::String("scheduled".to_string());
         Ok(Execution::new("update", data))
