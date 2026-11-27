@@ -29,6 +29,7 @@ struct Release {
 #[derive(Clone, Debug, Deserialize)]
 struct Asset {
     name: String,
+    #[cfg(all(windows, target_arch = "x86_64"))]
     browser_download_url: String,
     digest: Option<String>,
     size: u64,
