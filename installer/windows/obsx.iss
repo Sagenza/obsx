@@ -68,7 +68,9 @@ begin
 
   Entries := TStringList.Create;
   try
-    ExtractStrings([';'], [], PChar(PathValue), Entries);
+    Entries.Delimiter := ';';
+    Entries.StrictDelimiter := True;
+    Entries.DelimitedText := PathValue;
     for I := 0 to Entries.Count - 1 do
       if CompareText(NormalizePath(Entries[I]), NormalizePath(Directory)) = 0 then
       begin
@@ -91,7 +93,9 @@ begin
 
   Entries := TStringList.Create;
   try
-    ExtractStrings([';'], [], PChar(PathValue), Entries);
+    Entries.Delimiter := ';';
+    Entries.StrictDelimiter := True;
+    Entries.DelimitedText := PathValue;
     NewPath := '';
     for I := 0 to Entries.Count - 1 do
       if (Trim(Entries[I]) <> '') and
