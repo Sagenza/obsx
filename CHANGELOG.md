@@ -7,13 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [0.3.0](https://github.com/Sagenza/obsx/compare/v0.2.0...v0.3.0) (2026-11-27)
 
-- Polished English and Russian documentation, contributor guides, issue templates, and security policy.
-- Cross-platform CI for formatting, Clippy, and tests.
-- Release-please automation for `main` and `master`, with automatic Windows packaging after release PR merges.
-- Per-user Inno Setup installer, portable ZIP, and SHA-256 release checksums.
-- Machine-readable `llms.txt` and a checksum-verifying installation guide for AI agents.
+### ⚠ BREAKING CHANGES
+
+* The legacy task synchronization command has been removed to keep obsx focused on Obsidian vault automation.
+
+### Features
+
+* Automate release-please and Windows packaging workflows.
+* Introduce the safe dual-mode Obsidian automation CLI.
+* Add a per-user Inno Setup installer and portable release archive.
+* Add machine-readable installation and integration guidance for AI agents.
+
+### Bug Fixes
+
+* Make Inno Setup PATH handling compatible with the current compiler.
 
 ## [0.2.0] - 2026-11-27
 
@@ -27,5 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kimi `obsidian-headless` plugin adapter.
 - Windows installer and repository-local test fixtures.
 
-[Unreleased]: https://github.com/Sagenza/obsx/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Sagenza/obsx/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Sagenza/obsx/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Sagenza/obsx/releases/tag/v0.2.0
