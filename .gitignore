@@ -1,0 +1,15 @@
+/target/
+/dist/
+/.cargo/
+/.rustup/
+/.toolchain/
+/.youtrack/
+/.obsx/
+/obsx-plan.md
+/testdata/app-vault/.obsidian/workspace.json
+/testdata/app-vault/.trash/
+*.tmp
+*.bak
+*.zip
+.env
+.env.*

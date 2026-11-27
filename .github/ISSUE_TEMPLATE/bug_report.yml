@@ -1,0 +1,57 @@
+name: Bug report
+description: Report incorrect behavior or a safety issue that is not sensitive
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. **Do not include private notes, credentials, or sensitive security details.** Use private vulnerability reporting for exploitable issues.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behavior.
+      placeholder: I expected..., but instead...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide the minimal command and synthetic fixture needed to reproduce the issue.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: obsx version
+      description: Output of `obsx --version`.
+    validations:
+      required: true
+  - type: input
+    id: obsidian
+    attributes:
+      label: Obsidian version and state
+      placeholder: 1.12.7, running / closed
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: JSON error or relevant logs
+      description: Redact paths, note contents, tokens, and personal information.
+      render: json

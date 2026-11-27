@@ -1,0 +1,39 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "obsidian-headless",
+  "version": "0.1.0",
+  "description": "Use Obsidian vaults through obsx with safe APP/HEADLESS routing, structured JSON and conflict-safe writes.",
+  "keywords": [
+    "obsidian",
+    "markdown",
+    "vault",
+    "headless",
+    "rust"
+  ],
+  "author": "Sagenza",
+  "license": "MIT",
+  "skillInstructions": "Always delegate Obsidian vault operations to obsx and preserve its safety checks.",
+  "interface": {
+    "displayName": "Obsidian Headless",
+    "shortDescription": "Safe Obsidian automation through obsx",
+    "longDescription": "Read, search and safely modify Obsidian vaults without mandatory Electron. The obsx router uses the official CLI in APP mode and conflict-safe atomic writes in HEADLESS mode.",
+    "developerName": "Sagenza",
+    "websiteURL": "",
+    "iconUrl": "",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "tryPrompts": [
+      "Find meeting notes in my Obsidian vault",
+      "Create a note and verify the write",
+      "Show backlinks for a selected note"
+    ],
+    "skillOverrides": {
+      "obsidian-headless": {
+        "displayName": "Obsidian Headless",
+        "description": "Safe dual-mode Obsidian automation through obsx"
+      }
+    }
+  },
+  "skills": "./skills/"
+}

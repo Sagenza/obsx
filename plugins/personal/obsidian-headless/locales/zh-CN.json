@@ -1,0 +1,17 @@
+{
+  "displayName": "Obsidian Headless",
+  "shortDescription": "通过 obsx 安全地自动化操作 Obsidian",
+  "longDescription": "无需强制启动 Electron 即可读取、搜索并安全修改 Obsidian 仓库。obsx 路由器在 APP 模式下使用官方 CLI，在 HEADLESS 模式下使用带冲突保护的原子写入。",
+  "developerName": "Sagenza",
+  "tryPrompts": [
+    "在我的 Obsidian 仓库中查找会议笔记",
+    "创建一篇笔记并验证写入结果",
+    "显示指定笔记的反向链接"
+  ],
+  "skillOverrides": {
+    "obsidian-headless": {
+      "displayName": "Obsidian Headless",
+      "description": "通过 obsx 进行安全的双模式 Obsidian 自动化"
+    }
+  }
+}
