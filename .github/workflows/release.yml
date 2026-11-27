@@ -4,6 +4,11 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild and attach packages to
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +21,7 @@ concurrency:
 jobs:
   release-please:
     name: Maintain release PR and release
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -33,7 +39,7 @@ jobs:
   windows:
     name: Build and attach Windows x86_64 packages
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: always() && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -107,9 +113,9 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
+          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:RELEASE_TAG)) { throw 'release-please did not provide a tag' }
+          if ([string]::IsNullOrWhiteSpace($env:RELEASE_TAG)) { throw 'No release tag was provided' }
           gh release upload "$env:RELEASE_TAG" `
             obsx-windows-x86_64-setup.exe `
             obsx-windows-x86_64.zip `
