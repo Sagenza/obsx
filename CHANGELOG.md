@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/Sagenza/obsx/compare/v0.3.0...v0.4.0) (2026-11-28)
+
+
+### Features
+
+* add GitHub self-updates and branded version command ([06a7b1d](https://github.com/Sagenza/obsx/commit/06a7b1deaf97b7f4ddf188734595d66ab203c561))
+
+
+### Bug Fixes
+
+* isolate Windows updater from other targets ([0fc4787](https://github.com/Sagenza/obsx/commit/0fc478728c7f9e95114e4357934f689013b3e410))
+* limit installer URL to Windows targets ([96e4711](https://github.com/Sagenza/obsx/commit/96e4711e420002463894073be781aae65a9b05cb))
+* stage Inno Setup installer for release upload ([5074565](https://github.com/Sagenza/obsx/commit/5074565c88357231de37e8c594254aa9173f8163))
+
 ## [Unreleased]
 
 ## [0.3.0](https://github.com/Sagenza/obsx/compare/v0.2.0...v0.3.0) (2026-11-27)
