@@ -33,7 +33,7 @@ semver = "1"
 sha2 = "0.10"
 tempfile = "3"
 ureq = { version = "2.12", features = ["json"] }
-walkdir = "2.5"
+walkdir = "3.0"
 wait-timeout = "0.2"
 
 [profile.release]
